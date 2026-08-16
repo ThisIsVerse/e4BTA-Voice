@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "e4bta_voice",
+  "version": "${version}",
+  "name": "e4BTA Voice",
+  "description": "Steam-powered proximity voice chat for Better than Adventure!",
+  "authors": ["Verse"],
+  "license": "Apache-2.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.verse.e4btavoice.E4BtaVoiceCommon"],
+    "client": ["com.verse.e4btavoice.E4BtaVoice"]
+  },
+  "mixins": ["e4bta_voice.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabricloader}",
+    "minecraft": "8.0.1",
+    "java": ">=17",
+    "e4bta": ">=${e4bta}",
+    "halplibe": ">=${halplibe}"
+  }
+}
