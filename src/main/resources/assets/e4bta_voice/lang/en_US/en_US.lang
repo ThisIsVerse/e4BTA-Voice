@@ -8,4 +8,5 @@ options.e4bta_voice.pushToTalk=Push-to-Talk
 options.e4bta_voice.range=Proximity Range
 options.e4bta_voice.volume=Playback Volume
 e4bta_voice.key.pushToTalk=Push-to-Talk Key
+e4bta_voice.key.mute=Mute Microphone Key
 e4bta_voice.key.openSettings=Open Voice Settings

@@ -99,7 +99,8 @@ public final class VoiceClient implements AutoCloseable {
                     System.currentTimeMillis(), VoiceMode.NORMAL, id, dimension, x, y, z, compressed);
             byte[] packet = VoicePacketCodec.encode(frame);
             boolean testing = System.currentTimeMillis() < microphoneTestUntil;
-            boolean transmitting = testing || !config.pushToTalk() || VoiceGameOptions.pushToTalkPressed();
+            boolean transmitting = !config.muted()
+                    && (!config.pushToTalk() || VoiceGameOptions.pushToTalkPressed());
             if (testing) {
                 voice.decompress(compressed).whenComplete((pcm, error) -> {
                     if (error == null) {

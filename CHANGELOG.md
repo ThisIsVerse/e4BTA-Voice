@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-alpha.3
+
+- Added a persistent microphone mute toggle to the voice settings overlay.
+- Added a configurable mute hotkey, bound to M by default.
+- Kept microphone testing available while muted without sending audio to other players.
+
+## 0.1.0-alpha.2
+
+- Moved the native voice controls into e4BTA's shared options page.
+- Updated the minimum e4BTA version to 0.6.0.
+
 ## 0.1.0-alpha.1
 
 - Added positional voice chat using Steam Voice capture and decoding.

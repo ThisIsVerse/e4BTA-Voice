@@ -13,6 +13,7 @@ import java.util.Properties;
 public record VoiceConfig(
         boolean enabled,
         boolean pushToTalk,
+        boolean muted,
         int normalRange,
         int whisperRange,
         int shoutRange,
@@ -31,7 +32,7 @@ public record VoiceConfig(
     }
 
     public static VoiceConfig defaults() {
-        return new VoiceConfig(true, true, 32, 8, 64, 100, 80, 48);
+        return new VoiceConfig(true, true, false, 32, 8, 64, 100, 80, 48);
     }
 
     public static VoiceConfig load() {
@@ -48,6 +49,7 @@ public record VoiceConfig(
         VoiceConfig loaded = new VoiceConfig(
                 bool(properties, "enabled", defaults.enabled),
                 bool(properties, "pushToTalk", defaults.pushToTalk),
+                bool(properties, "muted", defaults.muted),
                 integer(properties, "normalRange", defaults.normalRange),
                 integer(properties, "whisperRange", defaults.whisperRange),
                 integer(properties, "shoutRange", defaults.shoutRange),
@@ -67,6 +69,7 @@ public record VoiceConfig(
         Properties properties = new Properties();
         properties.setProperty("enabled", Boolean.toString(enabled));
         properties.setProperty("pushToTalk", Boolean.toString(pushToTalk));
+        properties.setProperty("muted", Boolean.toString(muted));
         properties.setProperty("normalRange", Integer.toString(normalRange));
         properties.setProperty("whisperRange", Integer.toString(whisperRange));
         properties.setProperty("shoutRange", Integer.toString(shoutRange));
